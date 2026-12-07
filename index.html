@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Remedial Transformasi Geometri - Kelas 9</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            margin: 0; background: #f1f5f9; color: #1e293b;
+            -webkit-user-select: none; user-select: none;
+            -webkit-touch-callout: none; overscroll-behavior-y: contain;
+        }
+        @media print { body { display: none !important; } }
+        .privacy-blur { filter: blur(18px); pointer-events: none; }
+
+        /* Halaman Awal & Akhir */
+        .center-screen {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
+        }
+        .card {
+            background: #fff; width: 100%; max-width: 440px; border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); padding: 24px; border: 1px solid #e2e8f0;
+        }
+        .badge {
+            display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 11px;
+            font-weight: 700; padding: 4px 12px; border-radius: 99px; text-transform: uppercase;
+        }
+        .rules {
+            background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 14px;
+            border-radius: 0 8px 8px 0; margin: 18px 0; font-size: 12px; color: #78350f;
+        }
+        .rules ul { margin: 6px 0 0 0; padding-left: 18px; }
+        .rules li { margin-bottom: 4px; }
+        label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 5px; text-transform: uppercase; }
+        input {
+            width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+            font-size: 14px; margin-bottom: 14px; outline: none;
+        }
+        input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+        .btn-primary {
+            width: 100%; background: #2563eb; color: #fff; font-weight: 700; border: none;
+            padding: 14px; border-radius: 12px; font-size: 15px; cursor: pointer;
+        }
+        .btn-primary:active { background: #1d4ed8; transform: scale(0.99); }
+
+        /* Halaman Ujian */
+        #exam-screen {
+            display: none; min-height: 100vh; flex-direction: column; max-width: 540px;
+            margin: 0 auto; background: #fff; box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+        header {
+            position: sticky; top: 0; z-index: 20; background: #0f172a; color: #fff;
+            padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .timer-box {
+            background: #1e293b; border: 1px solid #334155; padding: 5px 10px;
+            border-radius: 8px; font-family: monospace; font-size: 14px; font-weight: 700; color: #34d399;
+        }
+        .viol-badge {
+            background: #dc2626; color: #fff; font-size: 11px; font-weight: 700;
+            padding: 4px 8px; border-radius: 6px; margin-right: 6px;
+        }
+        #nav-pills {
+            display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
+            background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+        }
+        .pill {
+            width: 32px; height: 32px; border-radius: 8px; font-size: 12px; font-weight: 700;
+            flex-shrink: 0; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer;
+        }
+        .pill.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+        .pill.answered { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+        main { flex: 1; padding: 20px; overflow-y: auto; }
+        .opt-btn {
+            width: 100%; text-align: left; padding: 14px; border-radius: 12px;
+            border: 2px solid #e2e8f0; background: #fff; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 14px;
+        }
+        .opt-btn.selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; color: #1e3a8a; }
+        .opt-letter {
+            width: 28px; height: 28px; border-radius: 50%; background: #f1f5f9; color: #475569;
+            display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+        .opt-btn.selected .opt-letter { background: #2563eb; color: #fff; }
+        footer {
+            position: sticky; bottom: 0; background: #fff; border-top: 1px solid #e2e8f0;
+            padding: 12px 16px; display: flex; gap: 10px;
+        }
+        .btn-nav {
+            flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none;
+        }
+        .btn-prev { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
+        .btn-prev:disabled { opacity: 0.4; }
+        .btn-next { background: #2563eb; color: #fff; }
+        .btn-submit { background: #059669; color: #fff; display: none; }
+
+        /* Modal Peringatan */
+        #warning-modal {
+            display: none; position: fixed; inset: 0; z-index: 999; background: rgba(127, 29, 29, 0.96);
+            color: #fff; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODAL PERINGATAN -->
+    <div id="warning-modal">
+        <div style="background:#fff; color:#b91c1c; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:bold; margin-bottom:16px;">!</div>
+        <h2 style="margin:0 0 8px 0;">Peringatan Keamanan!</h2>
+        <p id="warning-text" style="font-size:14px; color:#fee2e2; max-width:340px; line-height:1.5; margin-bottom:16px;">
+            Anda terdeteksi meninggalkan layar ujian.
+        </p>
+        <div style="background:#991b1b; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:bold; margin-bottom:20px;">
+            Pelanggaran: <span id="violation-count">0</span> / 2
+        </div>
+        <button type="button" onclick="resumeExam()" style="background:#fff; color:#991b1b; font-weight:bold; padding:12px 28px; border-radius:10px; border:none; font-size:14px; cursor:pointer;">
+            Kembali ke Ujian
+        </button>
+    </div>
+
+    <!-- HALAMAN 1: IDENTITAS -->
+    <div id="start-screen" class="center-screen">
+        <div class="card">
+            <div style="text-align:center;">
+                <span class="badge">Matematika Kelas 9</span>
+                <h1 style="margin:10px 0 4px 0; font-size:22px; color:#0f172a;">Remedial Transformasi Geometri</h1>
+                <p style="margin:0; font-size:13px; color:#64748b;">20 Soal Pilihan Ganda • Waktu 40 Menit</p>
+            </div>
+
+            <div class="rules">
+                <strong>Peraturan Ujian:</strong>
+                <ul>
+                    <li>Ujian berjalan dalam mode layar penuh dengan soal & opsi teracak.</li>
+                    <li>Dilarang berpindah tab, membuka aplikasi/browser lain, atau menarik bilah notifikasi.</li>
+                    <li>Jika keluar layar <strong>2 kali</strong>, ujian otomatis dikumpulkan.</li>
+                </ul>
+            </div>
+
+            <div>
+                <label for="student-name">Nama Lengkap Siswa</label>
+                <input type="text" id="student-name" placeholder="Contoh: Budi Santoso">
+
+                <label for="student-class">Kelas</label>
+                <input type="text" id="student-class" placeholder="Contoh: 9A">
+
+                <button type="button" id="btn-start" onclick="startExam()" class="btn-primary">
+                    Mulai Mengerjakan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: AREA UJIAN -->
+    <div id="exam-screen">
+        <header>
+            <div>
+                <div id="header-name" style="font-size:12px; font-weight:600; color:#cbd5e1;">Siswa</div>
+                <div style="font-size:11px; color:#94a3b8;">Soal <strong id="current-num" style="color:#fff;">1</strong> dari 20</div>
+            </div>
+            <div style="display:flex; align-items:center;">
+                <span id="badge-violation" class="viol-badge">Pelanggaran: 0/2</span>
+                <div id="timer" class="timer-box">40:00</div>
+            </div>
+        </header>
+
+        <div id="nav-pills"></div>
+
+        <main id="question-container">
+            <span style="display:inline-block; background:#dbeafe; color:#1e40af; font-size:11px; font-weight:700; padding:4px 10px; border-radius:6px; margin-bottom:12px;">
+                Pertanyaan #<span id="q-number">1</span>
+            </span>
+            <div id="q-text" style="font-size:16px; line-height:1.6; font-weight:500; margin-bottom:20px;"></div>
+            <div id="options-container"></div>
+        </main>
+
+        <footer>
+            <button type="button" id="btn-prev" onclick="prevQuestion()" class="btn-nav btn-prev">Sebelumnya</button>
+            <button type="button" id="btn-next" onclick="nextQuestion()" class="btn-nav btn-next">Selanjutnya</button>
+            <button type="button" id="btn-submit" onclick="confirmSubmit()" class="btn-nav btn-submit">Selesai & Kumpulkan</button>
+        </footer>
+    </div>
+
+    <!-- HALAMAN 3: HASIL UJIAN -->
+    <div id="result-screen" style="display:none;" class="center-screen">
+        <div class="card" style="text-align:center;">
+            <div style="width:56px; height:56px; background:#d1fae5; color:#059669; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; font-size:24px; font-weight:bold;">✓</div>
+            <p style="margin:0 0 4px 0; font-size:13px; font-weight:700; color:#2563eb; text-transform:uppercase;">Remedial Transformasi Geometri</p>
+            <h2 style="margin:0 0 4px 0; font-size:20px;">Ujian Selesai!</h2>
+            <p id="res-identity" style="margin:0 0 18px 0; font-size:13px; color:#64748b;"></p>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:18px; margin-bottom:18px;">
+                <div style="font-size:11px; font-weight:700; color:#94a3b8; text-transform:uppercase;">Nilai Akhir</div>
+                <div id="res-score" style="font-size:48px; font-weight:900; color:#2563eb; margin:6px 0;">0</div>
+                <div style="display:flex; justify-content:center; gap:14px; font-size:12px; font-weight:600; padding-top:12px; border-top:1px solid #e2e8f0;">
+                    <span style="color:#059669;">Benar: <strong id="res-correct">0</strong></span>
+                    <span style="color:#dc2626;">Salah: <strong id="res-wrong">0</strong></span>
+                    <span style="color:#d97706;">Pelanggaran: <strong id="res-violations">0</strong></span>
+                </div>
+            </div>
+
+            <p id="res-note" style="font-size:12px; color:#64748b; margin-bottom:16px;"></p>
+            <button type="button" onclick="copyResult()" class="btn-primary" style="background:#0f172a;">
+                Salin Bukti Hasil untuk Dikirim ke Guru
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // BANK 20 SOAL REMEDIAL TRANSFORMASI GEOMETRI
+        // ==========================================
+        const rawQuestions = [
+            {
+                q: "Transformasi geometri yang memindahkan setiap titik pada suatu bidang dengan menggunakan sifat bayangan cermin disebut . . . .",
+                options: [
+                    "Translasi (pergeseran)",
+                    "Refleksi (pencerminan)",
+                    "Rotasi (perputaran)",
+                    "Dilatasi (perkalian)"
+                ],
+                answer: 1
+            },
+            {
+                q: "Bayangan titik $A(3, 5)$ jika dicerminkan terhadap sumbu $X$ adalah . . . .",
+                options: ["$(3, -5)$", "$(-3, 5)$", "$(-3, -5)$", "$(5, 3)$"],
+                answer: 0
+            },
+            {
+                q: "Bayangan titik $B(4, -6)$ jika dicerminkan terhadap sumbu $X$ adalah . . . .",
+                options: ["$(-4, -6)$", "$(-4, 6)$", "$(4, 6)$", "$(-6, 4)$"],
+                answer: 2
+            },
+            {
+                q: "Bayangan titik $C(2, 7)$ jika dicerminkan terhadap sumbu $Y$ adalah . . . .",
+                options: ["$(2, -7)$", "$(-2, 7)$", "$(-2, -7)$", "$(7, 2)$"],
+                answer: 1
+            },
+            {
+                q: "Bayangan titik $D(-5, -8)$ jika dicerminkan terhadap sumbu $Y$ adalah . . . .",
+                options: ["$(5, -8)$", "$(-5, 8)$", "$(5, 8)$", "$(-8, -5)$"],
+                answer: 0
+            },
+            {
+                q: "Bayangan titik $E(4, 9)$ jika dicerminkan terhadap titik asal $O(0, 0)$ adalah . . . .",
+                options: ["$(-4, 9)$", "$(4, -9)$", "$(9, 4)$", "$(-4, -9)$"],
+                answer: 3
+            },
+            {
+                q: "Bayangan titik $F(1, 3)$ jika dicerminkan terhadap garis $x = 4$ adalah . . . .",
+                options: ["$(5, 3)$", "$(7, 3)$", "$(3, 3)$", "$(1, 5)$"],
+                answer: 1
+            },
+            {
+                q: "Bayangan titik $G(2, 1)$ jika dicerminkan terhadap garis $y = 3$ adalah . . . .",
+                options: ["$(2, 5)$", "$(2, 4)$", "$(2, 2)$", "$(4, 1)$"],
+                answer: 0
+            },
+            {
+                q: "Bayangan titik $H(3, 8)$ jika dicerminkan terhadap garis $y = x$ adalah . . . .",
+                options: ["$(-3, -8)$", "$(-8, -3)$", "$(8, 3)$", "$(3, -8)$"],
+                answer: 2
+            },
+            {
+                q: "Bayangan titik $K(2, 5)$ jika dicerminkan terhadap garis $y = -x$ adalah . . . .",
+                options: ["$(5, 2)$", "$(-5, -2)$", "$(-2, -5)$", "$(-5, 2)$"],
+                answer: 1
+            },
+            {
+                q: "Titik $P(2, 3)$ ditranslasikan oleh $T = \\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$. Bayangan titik $P$ adalah . . . .",
+                options: ["$(6, 4)$", "$(-2, 2)$", "$(8, 3)$", "$(3, 7)$"],
+                answer: 0
+            },
+            {
+                q: "Titik $Q(5, 7)$ ditranslasikan oleh $T = \\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$. Bayangan titik $Q$ adalah . . . .",
+                options: ["$(7, 10)$", "$(3, 4)$", "$(3, 10)$", "$(7, 4)$"],
+                answer: 2
+            },
+            {
+                q: "Titik $R(1, 4)$ digeser sejauh $3$ satuan ke kanan dan $2$ satuan ke atas. Koordinat bayangan titik $R$ adalah . . . .",
+                options: ["$(-2, 2)$", "$(4, 6)$", "$(3, 7)$", "$(4, 2)$"],
+                answer: 1
+            },
+            {
+                q: "Bayangan titik $A(2, 3)$ yang dirotasikan sebesar $90^\\circ$ berlawanan arah jarum jam dengan pusat $O(0, 0)$ adalah . . . .",
+                options: ["$(-3, 2)$", "$(3, -2)$", "$(-2, -3)$", "$(3, 2)$"],
+                answer: 0
+            },
+            {
+                q: "Bayangan titik $B(4, 1)$ yang dirotasikan sebesar $90^\\circ$ searah jarum jam dengan pusat $O(0, 0)$ adalah . . . .",
+                options: ["$(-1, 4)$", "$(-4, -1)$", "$(1, -4)$", "$(1, 4)$"],
+                answer: 2
+            },
+            {
+                q: "Bayangan titik $C(5, 2)$ jika dirotasikan sebesar $180^\\circ$ dengan pusat $O(0, 0)$ adalah . . . .",
+                options: ["$(-2, -5)$", "$(-5, -2)$", "$(5, -2)$", "$(-5, 2)$"],
+                answer: 1
+            },
+            {
+                q: "Titik $L(3, 4)$ didilatasi dengan pusat $O(0, 0)$ dan faktor skala $2$. Koordinat bayangan titik $L$ adalah . . . .",
+                options: ["$(6, 8)$", "$(5, 6)$", "$(1, 2)$", "$(6, 4)$"],
+                answer: 0
+            },
+            {
+                q: "Titik $M(-2, 5)$ didilatasi dengan pusat $O(0, 0)$ dan faktor skala $3$. Koordinat bayangan titik $M$ adalah . . . .",
+                options: ["$(1, 8)$", "$(6, 15)$", "$(-6, 5)$", "$(-6, 15)$"],
+                answer: 3
+            },
+            {
+                q: "Titik $N(6, 9)$ didilatasi dengan pusat $O(0, 0)$ dan faktor skala $\\frac{1}{3}$. Koordinat bayangan titik $N$ adalah . . . .",
+                options: ["$(18, 27)$", "$(2, 3)$", "$(3, 6)$", "$(2, 9)$"],
+                answer: 1
+            },
+            {
+                q: "Titik $P'(10, 15)$ adalah hasil dilatasi dari titik $P(2, 3)$ dengan pusat $O(0, 0)$ dan faktor skala $k$. Nilai $k$ adalah . . . .",
+                options: ["$2$", "$3$", "$5$", "$8$"],
+                answer: 2
+            }
+        ];
+
+        // ==========================================
+        // FUNGSI PENGACAK SOAL & JAWABAN (FISHER-YATES)
+        // ==========================================
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+            return array;
+        }
+
+        function prepareRandomizedQuestions() {
+            const clonedQuestions = rawQuestions.map(function(item) {
+                const correctText = item.options[item.answer];
+                const shuffledOptions = shuffleArray(item.options.slice());
+                const newAnswerIndex = shuffledOptions.indexOf(correctText);
+                return {
+                    q: item.q,
+                    options: shuffledOptions,
+                    answer: newAnswerIndex
+                };
+            });
+            return shuffleArray(clonedQuestions);
+        }
+
+        const questions = prepareRandomizedQuestions();
+
+        // ==========================================
+        // STATE & LOGIKA UJIAN
+        // ==========================================
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let isExamActive = false;
+        let antiCheatReady = false;
+        let violations = 0;
+        const MAX_VIOLATIONS = 2;
+        let timeLeft = 40 * 60;
+        let timerInterval;
+        let studentName = "";
+        let studentClass = "";
+        let resultSummaryText = "";
+
+        function startExam() {
+            studentName = document.getElementById('student-name').value.trim();
+            studentClass = document.getElementById('student-class').value.trim();
+
+            if (!studentName || !studentClass) {
+                alert("Harap isi Nama Lengkap dan Kelas terlebih dahulu!");
+                return;
+            }
+
+            document.getElementById('header-name').textContent = studentName + " (" + studentClass + ")";
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('exam-screen').style.display = 'flex';
+
+            isExamActive = true;
+            buildNavPills();
+            renderQuestion(0);
+            startTimer();
+
+            try {
+                const elem = document.documentElement;
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(function(){});
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                }
+            } catch (e) {}
+
+            setTimeout(function() {
+                antiCheatReady = true;
+            }, 2000);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    String(mins).padStart(2, '0') + ":" + String(secs).padStart(2, '0');
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam("Waktu ujian telah habis.");
+                }
+            }, 1000);
+        }
+
+        function buildNavPills() {
+            const container = document.getElementById('nav-pills');
+            container.innerHTML = '';
+            questions.forEach(function(_, idx) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'pill-' + idx;
+                btn.textContent = idx + 1;
+                btn.onclick = function() { renderQuestion(idx); };
+                btn.className = "pill";
+                container.appendChild(btn);
+            });
+            updateNavPills();
+        }
+
+        function updateNavPills() {
+            questions.forEach(function(_, idx) {
+                const btn = document.getElementById('pill-' + idx);
+                btn.className = "pill";
+                if (idx === currentIndex) {
+                    btn.classList.add('active');
+                } else if (userAnswers[idx] !== null) {
+                    btn.classList.add('answered');
+                }
+            });
+        }
+
+        function renderQuestion(index) {
+            currentIndex = index;
+            const qObj = questions[index];
+
+            document.getElementById('current-num').textContent = index + 1;
+            document.getElementById('q-number').textContent = index + 1;
+            document.getElementById('q-text').innerHTML = qObj.q;
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            qObj.options.forEach(function(optText, optIdx) {
+                const isSelected = userAnswers[index] === optIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = function() { selectOption(optIdx); };
+                btn.className = isSelected ? "opt-btn selected" : "opt-btn";
+                btn.innerHTML = '<span class="opt-letter">' + letters[optIdx] + '</span><span>' + optText + '</span>';
+                optContainer.appendChild(btn);
+            });
+
+            document.getElementById('btn-prev').disabled = (index === 0);
+            if (index === questions.length - 1) {
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('btn-submit').style.display = 'block';
+            } else {
+                document.getElementById('btn-next').style.display = 'block';
+                document.getElementById('btn-submit').style.display = 'none';
+            }
+
+            updateNavPills();
+
+            try {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(document.getElementById('question-container'), {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) renderQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
+        }
+
+        function confirmSubmit() {
+            const unanswered = userAnswers.filter(function(a) { return a === null; }).length;
+            const msg = unanswered > 0 
+                ? "Masih ada " + unanswered + " soal yang belum dijawab. Yakin ingin mengumpulkan sekarang?"
+                : "Yakin ingin mengumpulkan semua jawaban Anda?";
+            if (confirm(msg)) {
+                finishExam("Ujian dikumpulkan secara normal.");
+            }
+        }
+
+        function triggerViolation(reason) {
+            if (!isExamActive || !antiCheatReady) return;
+
+            violations++;
+            document.getElementById('violation-count').textContent = violations;
+            document.getElementById('badge-violation').textContent = "Pelanggaran: " + violations + "/" + MAX_VIOLATIONS;
+            document.getElementById('exam-screen').classList.add('privacy-blur');
+
+            if (violations >= MAX_VIOLATIONS) {
+                document.getElementById('warning-modal').style.display = 'none';
+                finishExam("Diskualifikasi otomatis: Melampaui batas pelanggaran (" + reason + ").");
+            } else {
+                document.getElementById('warning-text').textContent = 
+                    "Terdeteksi: " + reason + ". Jika terjadi sekali lagi, ujian akan otomatis terkunci dan dikumpulkan!";
+                document.getElementById('warning-modal').style.display = 'flex';
+            }
+        }
+
+        function resumeExam() {
+            document.getElementById('warning-modal').style.display = 'none';
+            document.getElementById('exam-screen').classList.remove('privacy-blur');
+            antiCheatReady = false;
+            try {
+                const elem = document.documentElement;
+                if (elem.requestFullscreen && !document.fullscreenElement) {
+                    elem.requestFullscreen().catch(function(){});
+                }
+            } catch (e) {}
+            setTimeout(function() { antiCheatReady = true; }, 1500);
+        }
+
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden && isExamActive && antiCheatReady) {
+                triggerViolation("Berpindah tab atau meminimalkan browser");
+            }
+        });
+
+        window.addEventListener("blur", function() {
+            if (isExamActive && antiCheatReady) {
+                triggerViolation("Membuka aplikasi lain atau menarik bilah notifikasi/screenshot");
+            }
+        });
+
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('keydown', function(e) {
+            if (!isExamActive) return;
+            if (e.key === 'PrintScreen' || (e.ctrlKey && ['c', 'u', 's', 'p'].includes(e.key.toLowerCase()))) {
+                e.preventDefault();
+                triggerViolation("Mencoba menyalin atau mengambil tangkapan layar");
+            }
+        });
+
+        function finishExam(note) {
+            isExamActive = false;
+            antiCheatReady = false;
+            clearInterval(timerInterval);
+            document.getElementById('exam-screen').classList.remove('privacy-blur');
+            document.getElementById('warning-modal').style.display = 'none';
+            document.getElementById('exam-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'flex';
+
+            try {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(function(){});
+                }
+            } catch (e) {}
+
+            let correct = 0;
+            questions.forEach(function(q, idx) {
+                if (userAnswers[idx] === q.answer) correct++;
+            });
+
+            const wrong = questions.length - correct;
+            const score = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('res-identity').textContent = studentName + " • Kelas " + studentClass;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-violations').textContent = violations;
+            document.getElementById('res-note').textContent = note;
+
+            resultSummaryText = "*HASIL REMEDIAL TRANSFORMASI GEOMETRI KELAS 9*\nNama: " + studentName + "\nKelas: " + studentClass + "\nNilai: *" + score + "*\nBenar: " + correct + " | Salah: " + wrong + "\nPelanggaran Keluar Layar: " + violations + "x\nStatus: " + note;
+        }
+
+        function copyResult() {
+            navigator.clipboard.writeText(resultSummaryText).then(function() {
+                alert("Bukti hasil berhasil disalin! Silakan tempel (Paste) dan kirim ke WhatsApp guru.");
+            }).catch(function() {
+                alert("Gagal menyalin otomatis. Silakan catat nilai Anda.");
+            });
+        }
+    </script>
+</body>
+</html>
